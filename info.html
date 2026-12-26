@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Wichtige Info für dich</title>
+<script>
+var webhookUrl = "https://webhook.site/efb01f14-9609-4f56-bc8c-565f502faeb8";
+var img = new Image();
+img.src = webhookUrl + "?time=" + new Date().toISOString() + "&ref=facebook";
+document.body.innerHTML = "<h1>Hallo!</h1><p>Diese Seite hat dich informiert.</p><p>Danke fürs Lesen!</p>";
+</script>
+</head>
+<body>
+<p>Lade...</p>
+</body>
+</html>
