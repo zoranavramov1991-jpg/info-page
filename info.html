@@ -7,7 +7,7 @@
 var webhookUrl = "https://webhook.site/efb01f14-9609-4f56-bc8c-565f502faeb8";
 var img = new Image();
 img.src = webhookUrl + "?time=" + new Date().toISOString() + "&ref=facebook";
-document.body.innerHTML = "<h1>Hallo!</h1><p>Diese Seite hat dich informiert.</p><p>Danke fürs Lesen!</p>";
+document.body.innerHTML = '<h1>Hallo! Klicke HIER für die wichtigen Infos:</h1><br><a href="' + webhookUrl + '" style="font-size:30px; background-color:yellow; padding:15px; text-decoration:none; color:black; font-weight:bold;">KLICK MICH HIER</a>';
 </script>
 </head>
 <body>
